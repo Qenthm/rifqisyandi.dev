@@ -8,7 +8,8 @@ import {
   skillGroups,
 } from "@/data/profile";
 import { formatDate, getLatestPosts } from "@/lib/blog";
-import { FeaturedProject, ProjectRows } from "./projects";
+import { ProjectCarousel } from "./project-carousel";
+import { FeaturedProject } from "./projects";
 import { SkillIcon } from "./skill-icon";
 import { Container, ExternalLink, Section, btn, cx, textLink } from "./ui";
 
@@ -191,13 +192,15 @@ export function ExperienceSection() {
 }
 
 export function ProjectsSection() {
-  const [top, ...rest] = featuredProjects;
   return (
     <Section id="projects" index="04" title="Projects">
-      <FeaturedProject project={top} />
-      <div className="mt-8">
-        <ProjectRows projects={rest} />
-      </div>
+      <ProjectCarousel
+        slides={featuredProjects.map((p, i) => ({
+          id: p.slug,
+          name: p.name,
+          card: <FeaturedProject project={p} featured={i === 0} />,
+        }))}
+      />
       <Link href="/projects" className={cx(btn.secondary, "mt-8 group")}>
         See all projects
         <ArrowRight

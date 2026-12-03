@@ -22,18 +22,24 @@ function StatusBadge({ project }: { project: Project }) {
   return null;
 }
 
-/** Large layout for the top project: story on top, metric + write-ups strip below. */
-export function FeaturedProject({ project }: { project: Project }) {
+/** Large card: story on top, metric + write-ups strip below when there are any. */
+export function FeaturedProject({ project, featured = false }: { project: Project; featured?: boolean }) {
   return (
     <article
       aria-labelledby={`${project.slug}-title`}
-      className="overflow-hidden rounded-card border border-line bg-surface"
+      className="flex h-full flex-col overflow-hidden rounded-card border border-line bg-surface"
     >
-      <div className="p-6 md:p-8">
-        <p className="font-mono text-sm text-muted">{project.period} · Featured</p>
-        <h3 id={`${project.slug}-title`} className="mt-2 text-2xl font-semibold tracking-tight">
-          {project.name}
-        </h3>
+      <div className="flex flex-1 flex-col p-6 md:p-8">
+        <p className="font-mono text-sm text-muted">
+          {project.period}
+          {featured && " · Featured"}
+        </p>
+        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <h3 id={`${project.slug}-title`} className="text-2xl font-semibold tracking-tight">
+            {project.name}
+          </h3>
+          <StatusBadge project={project} />
+        </div>
         <p className="mt-4 max-w-[65ch] text-base text-muted">{project.summary}</p>
         {project.highlights.length > 0 && (
           <ul className="mt-4 space-y-2">
@@ -45,44 +51,46 @@ export function FeaturedProject({ project }: { project: Project }) {
             ))}
           </ul>
         )}
-        <div className="mt-6">
+        <div className="mt-auto pt-6">
           <TagList items={project.tech} label={`${project.name} tech stack`} />
         </div>
       </div>
 
-      <div className="grid gap-8 border-t border-line p-6 md:grid-cols-2 md:p-8">
-        {project.metric && (
-          <div>
-            <p className="font-mono text-sm text-muted">Performance</p>
-            <p className="mt-2 font-mono text-4xl font-medium tracking-tight">
-              <span className="text-muted line-through decoration-1">{project.metric.before}</span>
-              <span aria-hidden className="mx-2 text-muted">
-                →
-              </span>
-              <span className="sr-only"> to </span>
-              <span>{project.metric.after}</span>
-            </p>
-            <p className="mt-2 text-base">
-              <span className="font-medium text-accent">{project.metric.label}</span>
-              <span className="text-muted"> · {project.metric.context}</span>
-            </p>
-          </div>
-        )}
-        {project.links.length > 0 && (
-          <div>
-            <p className="font-mono text-sm text-muted">Write-ups</p>
-            <ul className="mt-2">
-              {project.links.map((l) => (
-                <li key={l.href}>
-                  <ExternalLink href={l.href} className={cx("inline-block py-2 text-base leading-7", textLink)}>
-                    {l.label}
-                  </ExternalLink>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-      </div>
+      {(project.metric || project.links.length > 0) && (
+        <div className="grid gap-8 border-t border-line p-6 md:grid-cols-2 md:p-8">
+          {project.metric && (
+            <div>
+              <p className="font-mono text-sm text-muted">Performance</p>
+              <p className="mt-2 font-mono text-4xl font-medium tracking-tight">
+                <span className="text-muted line-through decoration-1">{project.metric.before}</span>
+                <span aria-hidden className="mx-2 text-muted">
+                  →
+                </span>
+                <span className="sr-only"> to </span>
+                <span>{project.metric.after}</span>
+              </p>
+              <p className="mt-2 text-base">
+                <span className="font-medium text-accent">{project.metric.label}</span>
+                <span className="text-muted"> · {project.metric.context}</span>
+              </p>
+            </div>
+          )}
+          {project.links.length > 0 && (
+            <div>
+              <p className="font-mono text-sm text-muted">Write-ups</p>
+              <ul className="mt-2">
+                {project.links.map((l) => (
+                  <li key={l.href}>
+                    <ExternalLink href={l.href} className={cx("inline-block py-2 text-base leading-7", textLink)}>
+                      {l.label}
+                    </ExternalLink>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      )}
     </article>
   );
 }

@@ -21,7 +21,7 @@ npm run lint
 | SEO title / description / domain | `site` |
 | Skills (grouped) | `skillGroups`, where `icon.slug` is a [simple-icons](https://simpleicons.org) slug, or a Lucide fallback |
 | Experience timeline | `experience` |
-| Featured projects (first one gets the large layout) | `featuredProjects` |
+| Featured projects (cards on the home page; on `/projects` the first one gets the large layout) | `featuredProjects` |
 | Smaller cards on `/projects` | `moreProjects` |
 | Awards | `awards` |
 | Blog feed URL + fallback posts | `blogFeed` |

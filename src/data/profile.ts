@@ -171,17 +171,6 @@ export const featuredProjects: Project[] = [
     ],
   },
   {
-    slug: "submid",
-    name: "SubmiD",
-    period: "2024",
-    tech: ["TypeScript", "Azle", "React", "Internet Computer"],
-    summary:
-      "Decentralized form builder and response-collection platform on the Internet Computer, built by a team of 4 in about two weeks. I owned testing and deployment for the final demo.",
-    highlights: [],
-    award: "1st place · CodeFest ICP Hackathon 3.0",
-    links: [],
-  },
-  {
     slug: "stutter-asr",
     name: "Real-Time Speech Recognition for Stuttered Speech",
     period: "2026",
@@ -196,6 +185,17 @@ export const featuredProjects: Project[] = [
     summary:
       "I retrained a fine-tuned OpenAI Whisper model on synthetic (text-to-speech, TTS) stuttered Indonesian speech, cutting the word error rate on stuttered test clips from about 91% to 41%, then built and evaluated a real-time version of it. The study shows that real-time processing did not widen the error gap between stuttered and fluent speech; long audio and hallucination loops were the main problem. It also adds a timestamp-based filter that, mainly at small chunk sizes, keeps more of the real stutter repetitions the streaming tool's duplicate-word filter deletes. I also found and documented, but did not fix, an upstream whisper_streaming bug that never transcribes the last bit of speech before each pause.",
     highlights: [],
+    links: [],
+  },
+  {
+    slug: "submid",
+    name: "SubmiD",
+    period: "2024",
+    tech: ["TypeScript", "Azle", "React", "Internet Computer"],
+    summary:
+      "Decentralized form builder and response-collection platform on the Internet Computer, built by a team of 4 in about two weeks. I owned testing and deployment for the final demo.",
+    highlights: [],
+    award: "1st place · CodeFest ICP Hackathon 3.0",
     links: [],
   },
   {

@@ -32,7 +32,7 @@ export default function ProjectsPage() {
       </p>
 
       <section aria-label="Featured projects" className="mt-16">
-        <FeaturedProject project={top} />
+        <FeaturedProject project={top} featured />
         <div className="mt-8">
           <ProjectRows projects={rest} />
         </div>
