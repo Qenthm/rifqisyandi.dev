@@ -8,7 +8,7 @@ import { featuredProjects, moreProjects } from "@/data/profile";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Everything Rifqi has built: SIRA, SubmiD (CodeFest ICP Hackathon 3.0 winner), speech recognition for stuttered speech, and more.",
+    "Everything Rifqi has built: SIRA, SubmiD (CodeFest ICP Hackathon 3.0 winner), real-time speech recognition for stuttered speech, and more.",
   alternates: { canonical: "/projects" },
 };
 

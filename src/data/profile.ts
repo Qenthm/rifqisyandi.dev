@@ -52,7 +52,7 @@ export const site = {
   url: "https://rifqisyandi.dev",
   title: "Rifqisyandi Khairurrizal — Full-stack & ML engineer",
   description:
-    "Rifqi is a Computer Science student at Universitas Indonesia building full-stack products and moving into ML engineering — speech recognition for stuttered speech, invoice risk scoring, and an ICP hackathon win.",
+    "Rifqi is a Computer Science student at Universitas Indonesia building full-stack products and moving into ML engineering — real-time speech recognition for stuttered speech, invoice risk scoring, and an ICP hackathon win.",
 };
 
 export const profile = {
@@ -62,10 +62,10 @@ export const profile = {
   headline: "Full-stack developer moving into ML / AI engineering",
   education: "Computer Science @ Universitas Indonesia (Fasilkom UI)",
   location: "Jakarta, Indonesia",
-  currently: "speech recognition for stuttered speech",
+  currently: "writing up a paper on real-time speech recognition for stuttered speech",
   bio: [
     "I'm a Computer Science student at Universitas Indonesia who likes building real products end to end — backend, frontend, and lately machine learning.",
-    "I was Scrum Master for a 9-person team shipping an invoice risk-scoring SaaS, won 1st place at CodeFest ICP Hackathon 3.0, and I'm now working on speech recognition for people who stutter.",
+    "I was Scrum Master for a 9-person team shipping an invoice risk-scoring SaaS and won 1st place at CodeFest ICP Hackathon 3.0. I recently built and evaluated a real-time speech recognition system for people who stutter, using OpenAI's Whisper.",
     "The areas I want to go deeper in are ML engineering, backend systems, and post-quantum cryptography.",
   ],
   facts: [
@@ -183,12 +183,18 @@ export const featuredProjects: Project[] = [
   },
   {
     slug: "stutter-asr",
-    name: "Speech Recognition for Stuttered Speech",
-    period: "Ongoing",
-    status: "in-progress",
-    tech: ["Python", "OpenAI Whisper"],
+    name: "Real-Time Speech Recognition for Stuttered Speech",
+    period: "2026",
+    tech: [
+      "Python",
+      "OpenAI Whisper",
+      "faster-whisper",
+      "whisper_streaming",
+      "Hugging Face Transformers",
+      "Kaggle GPU",
+    ],
     summary:
-      "Disfluency-aware ASR for Indonesian speech: reproducing an existing research pipeline and adapting it so Whisper handles stuttered speech better, and exploring a live streaming version.",
+      "I retrained a fine-tuned OpenAI Whisper model on synthetic (text-to-speech, TTS) stuttered Indonesian speech, cutting the word error rate on stuttered test clips from about 91% to 41%, then built and evaluated a real-time version of it. The study shows that real-time processing did not widen the error gap between stuttered and fluent speech; long audio and hallucination loops were the main problem. It also adds a timestamp-based filter that, mainly at small chunk sizes, keeps more of the real stutter repetitions the streaming tool's duplicate-word filter deletes. I also found and documented, but did not fix, an upstream whisper_streaming bug that never transcribes the last bit of speech before each pause.",
     highlights: [],
     links: [],
   },

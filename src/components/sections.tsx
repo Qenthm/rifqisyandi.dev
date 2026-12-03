@@ -101,7 +101,7 @@ export function Hero() {
             {profile.location}
           </li>
           <li className="inline-flex items-center gap-2">
-            <span aria-hidden className="size-2 rounded-full bg-accent" />
+            <span aria-hidden className="size-2 shrink-0 rounded-full bg-accent" />
             <span>
               Currently: <span className="text-fg">{profile.currently}</span>
             </span>
